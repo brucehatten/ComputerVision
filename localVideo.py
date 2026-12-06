@@ -8,6 +8,7 @@ class LocalVideoReader:
         self.default_fps = default_fps
         self.cap = None
 
+
     def open(self):
         self.cap = cv2.VideoCapture(self.video_path)
         if not self.cap.isOpened():
@@ -32,7 +33,7 @@ class LocalVideoReader:
 
 
 if __name__ == "__main__":
-    VIDEO_PATH = "hockey_clip.mp4"
+    VIDEO_PATH = "SampleVideo.mp4"
     reader = LocalVideoReader(VIDEO_PATH).open()
     target_ms = reader.get_frame_delay_ms()
 
@@ -43,7 +44,6 @@ if __name__ == "__main__":
             ret, frame = reader.read_frame()
             if not ret:
                 break
-
             cv2.imshow("Test Clip", frame)
 
             elapsed_ms = (time.perf_counter() - loop_start) * 1000.0
